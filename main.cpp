@@ -2,7 +2,7 @@
 // Programming Concepts and Methodology I
 // Moreno Valley College, Fall 2026
 // Student name: Andres Valenzuela
-//
+
 
 #include <iostream>
 #include <string>
@@ -10,16 +10,16 @@
 #include <fstream>
 
 struct PracticeSession {
-	std::string day;
-	int minutes;
-	int successfulShots;
+	std::string day = "";
+	int minutes = 0;
+	int successfulShots = 0;
 };
 
 int main();
 
 void displayMenu();
 void addSession(PracticeSession& session);
-void displaySessions(PracticeSession sessions[], int count);
+void displaySessions(PracticeSession* sessions, int count);
 void displaySummary(PracticeSession session[], int count);
 void saveToFile(PracticeSession sessions[], int count);
 
@@ -35,6 +35,7 @@ int main() {
 		displayMenu();
 		std::cout << "Enter your choice: ";
 		std::cin >> choice;
+
 
 		if (choice == 1) {
 			if (count < 5) {
@@ -58,10 +59,9 @@ int main() {
 			std::cout << "Thank you for using Tennis Practice Tracker!\n";
 		}
 		else {
-			std::cout << "Invalid choice. Please try again.\b";
+			std::cout << "Invalid choice. Please try again.\n";
 		}
 	} while (choice != 5);
-	return 0;
 }
 
 void displayMenu() {
