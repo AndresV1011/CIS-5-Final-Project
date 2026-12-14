@@ -10,10 +10,12 @@
 #include <fstream>
 
 struct PracticeSession {
-	string day;
+	std::string day;
 	int minutes;
 	int successfulShots;
 };
+
+int main();
 
 void displayMenu();
 void addSession(PracticeSession& session);
@@ -22,42 +24,42 @@ void displaySummary(PracticeSession session[], int count);
 void saveToFile(PracticeSession sessions[], int count);
 
 int main() {
-  std::cout << "CIS 5 Final Project:\n";
-  std::cout << "Tennis Practice Tracker\n";
-  return 0;
-}
+	std::cout << "CIS 5 Final Project:\n";
+	std::cout << "Tennis Practice Tracker\n";
 
-PracticeSession sessions[5];
-int count = 0;
-int choice;
-do {
-	displayMeny();
-	std::cout << "Enter your choice: ";
-	std::cin >> choice;
 
-	if (choice == 1) {
-		if (count < 5) {
-			addSession(sessions[count]);
-			count++;
+	PracticeSession sessions[5];
+	int count = 0;
+	int choice;
+	do {
+		displayMenu();
+		std::cout << "Enter your choice: ";
+		std::cin >> choice;
+
+		if (choice == 1) {
+			if (count < 5) {
+				addSession(sessions[count]);
+				count++;
+			}
+			else {
+				std::cout << "Maximum of 5 sessions reached.\n";
+			}
+		}
+		else if (choice == 2) {
+			displaySessions(sessions, count);
+		}
+		else if (choice == 3) {
+			displaySummary(sessions, count);
+		}
+		else if (choice == 4) {
+			saveToFile(sessions, count);
+		}
+		else if (choice == 5) {
+			std::cout << "Thank you for using Tennis Practice Tracker!\n";
 		}
 		else {
-			std::cout << "Maximum of 5 sessions reached.\n";
+			std::cout << "Invalid choice. Please try again.\b";
 		}
-	else if (choice == 2) {
-		displaySessions(sessions, count);
-	}
-	else if (choice == 3) {
-		displaySummary(sessions, count);
-	}
-	else if (choice == 4) {
-		saveToFile(sessions, count);
-	}
-	else if (choice == 5) {
-		std::cout << "Thank you for using Tennis Practice Tracker!\n";
-	}
-	else {
-		std::cout << "Invalid choice. Please try again.\b";
-	}
 	} while (choice != 5);
 	return 0;
 }
@@ -84,27 +86,27 @@ void addSession(PracticeSession& session) {
 	std::cout << "Practice session added successfully!\n";
 }
 
-void displaySessions(PracticeSession& sessions[], int count) {
+void displaySessions(PracticeSession* sessions, int count) {
 	if (count == 0) {
-		cout << "No Practice Sessions Recorded.\n";
+		std::cout << "No Practice Sessions Recorded.\n";
 		return;
 	}
 	std::cout << "==== Practice Sessions ====\n";
 
-	std::cout << left
-		<< setw(15) << "Day"
-		<< setw(15) << "Minutes"
-		<< setw(15) << "Shots"
+	std::cout << std::left
+		<< std::setw(15) << "Day"
+		<< std::setw(15) << "Minutes"
+		<< std::setw(15) << "Shots"
 		<< "\n";
 
 	std::cout << "--------------------\n";
 
-	PracticeSession* ptr = sessions;
+	PracticeSession* ptr = &sessions[0];
 	for (int i = 0; i < count; i++) {
-		std::cout << left
-			<< setw(15) << ptr[i].day
-			<< setw(15) << ptr[i].minutes
-			<< setw(15) << ptr[i].successfulShots
+		std::cout << std::left
+			<< std::setw(15) << ptr[i].day
+			<< std::setw(15) << ptr[i].minutes
+			<< std::setw(15) << ptr[i].successfulShots
 			<< "\n";
 	}
 }
@@ -116,7 +118,7 @@ void displaySummary(PracticeSession sessions[], int count) {
 	}
 	int totalMinutes = 0;
 	int totalShots = 0;
-	
+
 	for (int i = 0; i < count; i++) {
 		totalMinutes += sessions[i].minutes;
 		totalShots += sessions[i].successfulShots;
@@ -138,7 +140,7 @@ void displaySummary(PracticeSession sessions[], int count) {
 }
 
 void saveToFile(PracticeSession sessions[], int count) {
-	ofstream outputFile("TennisPractice.txt");
+	std::ofstream outputFile("TennisPractice.txt");
 	if (outputFile.is_open()) {
 		outputFile << "Tennis Practice Tracker\n";
 		for (int i = 0; i < count; i++) {
