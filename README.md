@@ -58,7 +58,74 @@ The sample session below is only an illustration of format. Your program will di
 This program allows the user to record practice sessions, track successful shots, and calculate practice statistics. It uses course topics like variables, loops, functions, arrays, structs, pointers, references, conditional statements, and file handling. It used setw and ofstream too.
 
 
+CIS 5 Final Project:
+Tennis Practice Tracker
+==== Tennis Practice Tracker ====
+1. Add Practice Session
+2. View Practice Sessions
+3. View Practice Summary
+4. Save Sessions to File
+5. Exit
+Enter your choice: 1
+Enter the day of practice: Monday
+Enter practice minutes: 90
+Enter successful shots: 90
+Practice session added successfully!
+==== Tennis Practice Tracker ====
+1. Add Practice Session
+2. View Practice Sessions
+3. View Practice Summary
+4. Save Sessions to File
+5. Exit
+Enter your choice: 1
+Enter the day of practice: Tuesday
+Enter practice minutes: 90
+Enter successful shots: 90
+Practice session added successfully!
+==== Tennis Practice Tracker ====
+1. Add Practice Session
+2. View Practice Sessions
+3. View Practice Summary
+4. Save Sessions to File
+5. Exit
+Enter your choice: 2
+==== Practice Sessions ====
+Day            Minutes        Shots
+--------------------
+Monday         90             90
+Tuesday        90             90
+==== Tennis Practice Tracker ====
+1. Add Practice Session
+2. View Practice Sessions
+3. View Practice Summary
+4. Save Sessions to File
+5. Exit
+Enter your choice: 3
+==== Practice Summary ====
+Total sessions: 2
+Total practice minutes: 180
+Total successful shots: 180
+Average practice time: 90 minutes
+Great Job! You've practiced a lot!
+==== Tennis Practice Tracker ====
+1. Add Practice Session
+2. View Practice Sessions
+3. View Practice Summary
+4. Save Sessions to File
+5. Exit
+Enter your choice: 4
+Practice sessions saved successfully!
+==== Tennis Practice Tracker ====
+1. Add Practice Session
+2. View Practice Sessions
+3. View Practice Summary
+4. Save Sessions to File
+5. Exit
+Enter your choice: 5
+Thank you for using Tennis Practice Tracker!
 
+C:\Users\andyv\source\repos\CIS-5-Final-Project\Project1\x64\Debug\Project1.exe (process 26824) exited with code 0 (0x0).
+Press any key to close this window . . .
 
 Example write-up:
 
