@@ -55,20 +55,10 @@ In this README, add a short explanation written in your own words. State what yo
 
 The sample session below is only an illustration of format. Your program will differ.
 
-```
-Name: Ada Lee
-Score: 91.5
-Name: Ben
-Score: 78
-Name: Cy
-Score: 64.25
+This program allows the user to record practice sessions, track successful shots, and calculate practice statistics. It uses course topics like variables, loops, functions, arrays, structs, pointers, references, conditional statements, and file handling. It used setw and ofstream too.
 
-Name      Score
-Ada Lee    91.5
-Ben        78.0
-Cy         64.2
-Wrote report.txt
-```
+
+
 
 Example write-up:
 
